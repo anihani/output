@@ -1,0 +1,8 @@
+<ul class="icon-list">
+    <li *ngFor="let icon of sideBarIcons; let i = index">
+        <button (click)="triggerSidebaricon(i)">
+            <span class="material-symbols-outlined">{{icon.iconvalue}}</span>
+        </button>
+    </li>
+    
+</ul>

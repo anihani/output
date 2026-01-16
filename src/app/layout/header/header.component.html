@@ -1,0 +1,50 @@
+<header>
+    <div class="header-container">
+        <div class="logo-container">
+            Logo
+        </div>
+        <div class="header-filter-container">
+            <form [formGroup]="filterSearchForm" (ngSubmit)="onFilterSearch()" class="header-filter-form">
+            <div>
+                <select formControlName="category">
+                    <option value=""  disabled selected>Select Category</option>
+                    <option *ngFor="let category of categories" [value]="category.id">{{category.name}}</option>
+                </select>
+            </div>
+            <div class="search-input">
+                <input type="text" formControlName="searchTerm" placeholder="Search">
+                <span class="material-symbols-outlined search-icon">
+                    search
+                </span>
+
+            </div>
+            </form>
+        </div>
+        <div>
+            <div class="profile-wrapper">
+                <div class="search-in-mobile">
+                    <span class="material-symbols-outlined">
+                        search
+                    </span>
+                </div>
+                <div class="notification-info">
+                    <button>
+                        <span class="material-symbols-outlined">
+                            notifications_unread
+                        </span>
+                    </button>
+                    
+                </div>
+
+                <div>
+                    <button>
+                        <span class="material-symbols-outlined">
+                            account_circle
+                        </span>
+                    </button>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

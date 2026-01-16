@@ -1,0 +1,33 @@
+.section-container {
+    display: flex;
+    margin-top: 60px;
+    max-width: 100%;
+    padding-left: 60px;
+}
+app-header{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #fff;
+    z-index: 1000;
+}
+.sidebar {
+    background: #3a6ce9;
+    height: 100vh;
+    color: #fff;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 60px;
+    overflow: hidden;
+
+}
+
+.section-container {
+    background: #ccc;
+    flex-grow: 1;
+}
+
+.main-section {
+    flex-grow: 1;
+}

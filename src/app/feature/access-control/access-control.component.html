@@ -1,0 +1,167 @@
+<div class="section-container">
+    <div class="bread-crum">
+        <span>Home</span> &gt; <span>Admin</span> &gt; Access Control
+    </div>
+    <div class="section-card">
+        <div class="section-header">
+            <h2>Maintain Role Level Access Control</h2>
+        </div>
+        <div class="section-body">
+            <div class="form-section">
+                <p class="m-0 search-criteria-title">Search Criteria</p>
+                <form [formGroup]="SearchCriteriaForm" (ngSubmit)="getCriteriaValue()">
+                    <div class="critera-form">
+                        <div class="form-items role-search">
+                            <label for="role">Role <span class="required-field">*</span></label>
+                            <input id="role" type="text" formControlName="role" class="form-control" placeholder="Search Role">
+                            <span class="material-symbols-outlined">
+                                search
+                            </span>
+
+                            <!-- <div class="role-list">
+                                <div class="role-item">
+                                    <span>NRI</span>
+                                </div>
+                                <div class="role-item">
+                                    <span>NRI</span>
+                                </div>
+                            </div> -->
+
+                        </div>
+                        <div class="form-items">
+                            <label for="accessControlType">Access Control Type <span class="required-field">*</span></label>
+                            <select id="accessControlType" formControlName="accessControlType" class="form-control">
+                                <option value="" disabled selected>Select Access Control Type</option>
+                                <option *ngFor="let accessControlType of accessControlTypes" [value]="accessControlType.id">
+                                    {{ accessControlType.name }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-items case-category" #caseCategoryWrapper (click)="toggleCaseCategoryDropdown();$event.stopPropagation()">
+                            <label for="">Case Category</label>
+                            <div class="form-control case-category-input" >
+                                <span *ngIf="!caseCategory?.controls?.length">Select Case Category</span>
+                            </div>
+                            <!-- <input id type="text" class="form-control" readonly placeholder="Select Case Category"> -->
+                            <span class="material-symbols-outlined">
+                                arrow_drop_down
+                            </span>
+                            <div formArrayName="caseCategory" class="selected-case-category-list">
+                                <ng-container *ngFor="let caseCategory of caseCategory.controls;let i = index"> 
+                                    <div class="selected-case-category">
+                                        <span>{{getCaseCategoryName(caseCategory.value)}}</span>
+                                        <span class="material-symbols-outlined" (click)="onRemoveCaseCategory(i)">
+                                            close
+                                        </span>
+                                    </div>
+                                </ng-container>
+                            </div>
+                            <div class="case-category-list" *ngIf="isCaseCategoryOpen">
+                                <ng-container *ngFor="let caseCategory of caseCategories;let i = index"> 
+                                    <div class="case-category-item">
+                                        <input type="checkbox" name="caseCategory" id="caseCategory" [value]="caseCategory.id" (change)="onChangeCaseCategory($event, i)"
+                                        [checked]="isCaseCategorySelected(caseCategory.id)"
+                                        >
+                                        <label for="caseCategory">{{caseCategory.name}}</label>
+                                    </div>
+                                </ng-container>
+                                <div class="ok-button">
+                                    <button type="button" (click)="onOkCaseCategory($event)">OK</button>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="form-items case-sub-category" (click)="toggleCaseSubCategoryDropdown();$event.stopPropagation()" #caseSubCategoryWrapper>
+                            <label for="">Case Sub-category</label>
+                            <div class="form-control case-sub-category-input" > 
+                                <span *ngIf="!caseSubCategory?.controls?.length">Select Case Sub-category</span>
+                            </div>
+                            <span class="material-symbols-outlined">
+                                arrow_drop_down
+                            </span>
+                            <div formArrayName="caseSubCategory" class="selected-case-sub-category-list">
+                                <ng-container *ngFor="let caseSubCategory of caseSubCategory.controls;let i = index"> 
+                                    <div class="selected-case-sub-category">
+                                        <span>{{getCaseSubCategoryName(caseSubCategory.value)}}</span>
+                                        <span class="material-symbols-outlined" (click)="onRemoveCaseSubCategory(i)">
+                                          close
+                                        </span>
+                                    </div>
+                                </ng-container>
+                            </div>
+                            <div class="case-category-list" *ngIf="isCaseSubCategoryOpen">
+                                <ng-container *ngFor="let caseSubCategory of caseSubCategories;let i = index"> 
+                                    <div class="case-category-item">
+                                        <input type="checkbox" name="caseSubCategory" id="caseSubCategory" [value]="caseSubCategory.id" (change)="onChangeCaseSubCategory($event, i)"
+                                        [checked]="isCaseSubCategorySelected(caseSubCategory.id)"
+                                        >
+                                        <label for="caseSubCategory">{{caseSubCategory.name}}</label>
+                                    </div>
+                                </ng-container>
+                                <div class="ok-button">
+                                    <button type="button" (click)="onOkCaseCategory($event)">OK</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-action">
+                        <button type="reset" (click)="clearCriteria()">Clear</button>
+                        <button type="submit" class="submit" (click)="getCriteriaValue()">
+                            Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div *ngIf="!isFileterApplied" class="search-icon-thumbnail">
+               <div>
+                <span class="material-symbols-outlined">
+                    feature_search
+                    </span>
+               </div>
+            </div>
+            <div class="access-control-table" *ngIf="isFileterApplied">
+                <div class="table-title-bar">
+                    <h3>Access Controls</h3>
+                    <span><span class="material-symbols-outlined">
+                            filter_alt
+                        </span></span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="first-header">Caste Category</th>
+                            <th>Caste Sub-category</th>
+                            <th>Field Name</th>
+                            <th>Access Type</th>
+                            <th>Masking Preview</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let accessControl of accessControls">
+                            <td class="first-header">{{accessControl.casteCategory}}</td>
+                            <td>{{accessControl.CasteSubCategory}}</td>
+                            <td>{{accessControl.fieldName}}</td>
+                            <td>{{accessControl.accesstype}}</td>
+                            <td>{{accessControl.maskingPreview}}</td>
+                            <td>{{accessControl.casteCategory}}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button (click)="onViewAccessControl($event, accessControl)"><span class="material-symbols-outlined">
+                                            visibility
+                                        </span></button>
+                                    <button (click)="onEditAccessControl($event, accessControl)"><span class="material-symbols-outlined">
+                                            edit_square
+                                        </span></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
